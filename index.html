@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>あなたがハマるゲーム診断｜全10問でゲーマータイプを丸裸に！</title>
+
+  <!-- Google Fonts: 見出し用（ユールカ風の極太ポップ書体）＋本文予備用（ヒラギノ丸ゴに近い丸ゴシック） -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Mochiy+Pop+One&family=Zen+Maru+Gothic:wght@500;700;900&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            rounded: ['"Hiragino Maru Gothic ProN"', '"Hiragino Maru Gothic Pro"', '"Zen Maru Gothic"', 'Meiryo', 'sans-serif'],
+            heading: ['"Mochiy Pop One"', '"Hiragino Maru Gothic ProN"', '"Zen Maru Gothic"', 'sans-serif'],
+          },
+          colors: {
+            cream: '#FFF9F0',
+            ink: '#2A1810',
+            coral: '#FF5A5F',
+            tangerine: '#FF8A3D',
+            sunny: '#FFD166',
+            peach: '#FFE8D6',
+            rose: '#FB7185',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* 背景の明るい暖色グラデーション＋ポップなドット柄 */
+    body {
+      font-family: "Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "Zen Maru Gothic", Meiryo, sans-serif;
+      background-color: #FFF7ED;
+      background-image:
+        radial-gradient(rgba(249, 115, 22, 0.22) 2px, transparent 2px),
+        linear-gradient(155deg, #FFFDF5 0%, #FFEDD5 50%, #FFE4E6 100%);
+      background-size: 26px 26px, 100% 100%;
+      background-attachment: fixed;
+      color: #2A1810;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      text-rendering: optimizeLegibility;
+    }
+
+    /* 見出し用：ユールカ風の極太ポップ書体（擬似太字による潰れを防ぐため400固定） */
+    h1, h2, h3, .font-heading {
+      font-family: "Mochiy Pop One", "Hiragino Maru Gothic ProN", "Zen Maru Gothic", sans-serif;
+      font-weight: 400 !important;
+      letter-spacing: 0.02em;
+    }
+
+    /* ポップなくっきり枠＆ハードシャドウ */
+    .pop-card {
+      border: 3px solid #2A1810;
+      box-shadow: 6px 6px 0px #2A1810;
+    }
+
+    .pop-card-sm {
+      border: 2.5px solid #2A1810;
+      box-shadow: 4px 4px 0px #2A1810;
+    }
+
+    .pop-btn {
+      border: 3px solid #2A1810;
+      box-shadow: 4px 4px 0px #2A1810;
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.15s ease;
+    }
+
+    .pop-btn:hover {
+      transform: translate(-1.5px, -1.5px);
+      box-shadow: 5.5px 5.5px 0px #2A1810;
+    }
+
+    .pop-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0px #2A1810;
+    }
+
+    /* アニメーション */
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.95) translateY(10px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-pop-in {
+      animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+    .animate-float {
+      animation: floatSlow 2.6s ease-in-out infinite;
+    }
+
+    @keyframes scanPulse {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      50% { transform: scale(1.08) rotate(4deg); }
+    }
+    .animate-scan {
+      animation: scanPulse 0.9s ease-in-out infinite;
+    }
+
+    /* モーダル用スクロールバー */
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background-color: #FDBA74;
+      border-radius: 9999px;
+    }
+
+    /* 日本語の文節単位で綺麗に折り返す */
+    .chunk {
+      display: inline-block;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col items-center justify-between py-6 px-3 sm:px-6 overflow-x-hidden">
+
+  <!-- メインコンテナ -->
+  <main class="w-full max-w-2xl mx-auto flex-1 flex flex-col justify-center">
+
+    <!-- ==================== 1. スタート画面 ==================== -->
+    <section id="screen-start" class="animate-pop-in">
+      <div class="bg-white rounded-3xl pop-card p-6 sm:p-9 text-center relative overflow-hidden">
+        <!-- 上部の明るい暖色飾り帯 -->
+        <div class="absolute top-0 left-0 right-0 h-4 flex">
+          <div class="flex-1 bg-[#FF5A5F]"></div>
+          <div class="flex-1 bg-[#FF8A3D]"></div>
+          <div class="flex-1 bg-[#FFD166]"></div>
+          <div class="flex-1 bg-[#FB7185]"></div>
+        </div>
+
+        <!-- バッジ -->
+        <div class="inline-flex items-center gap-2 bg-sunny text-ink font-extrabold text-base sm:text-lg px-5 py-2 rounded-full border-2 border-ink shadow-[2px_2px_0px_#2A1810] mt-3 mb-5">
+          <span>🎮</span>
+          <span>全機種・昔の名作まで超定番48本収録</span>
+        </div>
+
+        <!-- メインアイコン -->
+        <div class="flex justify-center items-center gap-4 my-2 text-5xl sm:text-6xl">
+          <span class="animate-float" style="animation-delay: 0s;">🕹️</span>
+          <span class="animate-float" style="animation-delay: 0.25s;">🔍</span>
+          <span class="animate-float" style="animation-delay: 0.5s;">🏆</span>
+        </div>
+
+        <!-- タイトル -->
+        <h1 class="text-4xl sm:text-5xl font-black tracking-tight text-ink leading-tight mt-4">
+          <span class="chunk">あなたがハマる</span><br />
+          <span class="inline-block bg-coral text-white px-5 py-1.5 rounded-2xl border-[3px] border-ink shadow-[4px_4px_0px_#2A1810] mt-2.5 transform -rotate-1">
+            ゲーム診断
+          </span>
+        </h1>
+
+        <!-- 説明文 -->
+        <p class="text-ink/85 font-bold text-lg sm:text-xl mt-6 leading-relaxed">
+          <span class="chunk">「ゲーマーあるある行動」</span><span class="chunk text-coral font-black text-xl sm:text-2xl">全10問</span><span class="chunk">から、</span><br />
+          <span class="chunk">あなたの</span><span class="chunk font-extrabold underline decoration-tangerine decoration-4 underline-offset-4 text-ink">隠れたプレイスタイル（全8種）</span><span class="chunk">を丸裸に！</span><br />
+          <span class="chunk">最新作から伝説の名作まで、</span><span class="chunk">厳選6本からランダムで3本をお届けします。</span>
+        </p>
+
+        <!-- 特徴チップ -->
+        <div class="grid grid-cols-3 gap-3 mt-7 text-sm sm:text-base font-extrabold text-ink">
+          <div class="bg-peach/60 rounded-2xl border-2 border-ink py-3.5 px-2 flex flex-col items-center gap-1.5">
+            <span class="text-2xl sm:text-3xl">🧠</span>
+            <span>無意識を分析</span>
+          </div>
+          <div class="bg-peach/60 rounded-2xl border-2 border-ink py-3.5 px-2 flex flex-col items-center gap-1.5">
+            <span class="text-2xl sm:text-3xl">🖼️</span>
+            <span>画像でシェア</span>
+          </div>
+          <div class="bg-peach/60 rounded-2xl border-2 border-ink py-3.5 px-2 flex flex-col items-center gap-1.5">
+            <span class="text-2xl sm:text-3xl">🆓</span>
+            <span>登録なし無料</span>
+          </div>
+        </div>
+
+        <!-- スタートボタン -->
+        <button
+          id="btn-start"
+          type="button"
+          class="w-full mt-8 bg-coral hover:bg-[#ff4248] text-white font-heading text-2xl sm:text-3xl py-5 px-6 rounded-2xl pop-btn flex items-center justify-center gap-3 cursor-pointer"
+        >
+          <span>診断をスタート！</span>
+          <span class="text-3xl">🚀</span>
+        </button>
+
+        <!-- 全タイプ一覧ボタン -->
+        <button
+          id="btn-open-all-types-start"
+          type="button"
+          class="mt-5 inline-flex items-center gap-1.5 text-base sm:text-lg font-bold text-[#C2410C] hover:text-ink underline decoration-2 underline-offset-4 cursor-pointer py-1.5 px-3"
+        >
+          <span>📚 全8タイプの図鑑をのぞく</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== 2. 質問画面 ==================== -->
+    <section id="screen-quiz" class="hidden">
+      <div class="bg-white rounded-3xl pop-card p-6 sm:p-8 relative">
+        <!-- プログレスヘッダー -->
+        <div class="flex items-center justify-between gap-3 mb-4 flex-wrap">
+          <span id="quiz-progress-badge" class="inline-flex items-center bg-tangerine text-white font-black text-base sm:text-lg px-4 py-1.5 rounded-full border-2 border-ink shadow-[2px_2px_0px_#2A1810]">
+            Q1 / 10
+          </span>
+          <span id="quiz-scene-badge" class="text-base sm:text-lg font-bold text-[#9A3412] bg-[#FFEDD5] px-4 py-1 rounded-full border-2 border-[#FDBA74]">
+            あるあるシチュエーション
+          </span>
+        </div>
+
+        <!-- プログレスバー -->
+        <div class="w-full h-5 bg-[#FFF7ED] rounded-full border-2 border-ink overflow-hidden mb-6 p-0.5">
+          <div
+            id="quiz-progress-bar"
+            class="h-full bg-gradient-to-r from-[#FF8A3D] to-[#FF5A5F] rounded-full transition-all duration-300 ease-out"
+            style="width: 10%;"
+          ></div>
+        </div>
+
+        <!-- 質問テキストカード -->
+        <div id="quiz-question-box" class="bg-cream rounded-2xl border-2 border-ink px-5 py-6 sm:px-7 sm:py-8 min-h-[150px] flex flex-col items-center justify-center text-center mb-6">
+          <div id="quiz-emoji" class="text-4xl sm:text-5xl mb-3">🎮</div>
+          <h2 id="quiz-question-text" class="text-xl sm:text-2xl font-extrabold text-ink leading-snug tracking-normal">
+            質問テキストがここに入ります
+          </h2>
+        </div>
+
+        <!-- 4択回答ボタン（JSで質問ごとに動的生成） -->
+        <div id="quiz-choices-container" class="space-y-4"></div>
+
+        <!-- 戻るボタン -->
+        <div class="mt-7 flex items-center justify-between flex-wrap gap-2">
+          <button
+            id="btn-back"
+            type="button"
+            class="inline-flex items-center gap-2 text-base sm:text-lg font-bold text-[#9A3412] hover:text-ink py-2 px-3 rounded-xl hover:bg-[#FFEDD5] transition cursor-pointer"
+          >
+            <span>◀</span>
+            <span id="btn-back-label">トップに戻る</span>
+          </button>
+          <span class="text-base font-bold text-[#C2410C]">一番近い本音を選んでね！</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2.5. 分析中スキャン画面 ==================== -->
+    <section id="screen-loading" class="hidden">
+      <div class="bg-white rounded-3xl pop-card p-9 sm:p-12 text-center animate-pop-in">
+        <div class="w-24 h-24 mx-auto rounded-3xl bg-sunny border-[3px] border-ink shadow-[4px_4px_0px_#2A1810] flex items-center justify-center text-5xl animate-scan mb-6">
+          🧠
+        </div>
+        <div id="loading-step-pill" class="inline-block bg-[#FFEDD5] text-[#C2410C] font-black text-base sm:text-lg px-4 py-1 rounded-full border-2 border-[#FB923C] mb-3">
+          SCANNING...
+        </div>
+        <h2 id="loading-message" class="text-2xl sm:text-3xl font-black text-ink leading-snug">
+          <span class="chunk">あなたのゲーマー脳を</span><span class="chunk">スキャン中…</span>
+        </h2>
+        <div class="w-64 max-w-full h-5 bg-[#FFF7ED] rounded-full border-2 border-ink mx-auto mt-7 overflow-hidden p-0.5">
+          <div id="loading-bar" class="h-full bg-gradient-to-r from-[#FF8A3D] to-[#FF5A5F] rounded-full transition-all duration-300 ease-out" style="width: 12%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 結果画面 ==================== -->
+    <section id="screen-result" class="hidden">
+      <div class="bg-white rounded-3xl pop-card p-6 sm:p-8 relative overflow-hidden">
+        <!-- テーマカラー上部バー -->
+        <div id="result-top-bar" class="absolute top-0 left-0 right-0 h-4 bg-coral"></div>
+
+        <!-- タイプヘッダー -->
+        <div class="text-center mt-3">
+          <div class="inline-block bg-sunny border-2 border-ink rounded-full px-5 py-1.5 text-base sm:text-lg font-extrabold text-ink shadow-[2px_2px_0px_#2A1810]">
+            診断結果｜あなたのゲーマータイプ
+          </div>
+
+          <!-- 大きなアイコンバッジ -->
+          <div class="mt-5 flex justify-center">
+            <div
+              id="result-icon-badge"
+              class="w-28 h-28 rounded-3xl border-[3px] border-ink shadow-[5px_5px_0px_#2A1810] flex items-center justify-center text-6xl bg-peach"
+            >
+              ⚔️
+            </div>
+          </div>
+
+          <!-- タイプコード＆名前 -->
+          <div id="result-code-pill" class="inline-block mt-4 text-base font-extrabold tracking-widest px-4 py-1 rounded-full border-2 border-ink bg-[#FFF7ED]">
+            TYPE: S-H-T
+          </div>
+          <h2 id="result-type-name" class="text-3xl sm:text-4xl font-black text-ink mt-3 leading-tight">
+            『魂を削るストーリー攻略家』
+          </h2>
+
+          <!-- キャッチコピー -->
+          <div class="mt-4 inline-block bg-cream border-2 border-ink rounded-2xl px-5 py-3 text-lg sm:text-xl font-extrabold text-ink leading-snug">
+            <span id="result-catchphrase">強敵と重厚な物語に魂が震えるタイプ</span>
+          </div>
+        </div>
+
+        <!-- 解説文 -->
+        <div class="mt-6 bg-[#FFF7ED] rounded-2xl border-2 border-[#FDBA74] p-5 text-lg sm:text-xl font-medium text-ink leading-relaxed">
+          <p id="result-description">プレイスタイルの解説がここに入ります。</p>
+        </div>
+
+        <!-- 仕掛け1: あなたを見抜いた決め手（動的引用） -->
+        <div class="mt-6 bg-[#FEF3C7] rounded-2xl border-2 border-ink p-5 shadow-[3px_3px_0px_#2A1810]">
+          <h3 class="text-xl sm:text-2xl font-black text-ink mb-3.5 flex items-center gap-2">
+            <span>🔍</span>
+            <span>あなたを見抜いた決め手</span>
+          </h3>
+          <div id="result-insights-list" class="space-y-3.5"></div>
+        </div>
+
+        <!-- 仕掛け2: あなたのゲーマーあるある3選 -->
+        <div class="mt-6 bg-white rounded-2xl border-2 border-ink p-5 shadow-[3px_3px_0px_#2A1810]">
+          <h3 class="text-xl sm:text-2xl font-black text-ink mb-3.5 flex items-center gap-2">
+            <span>🎯</span>
+            <span>あなたのゲーマーあるある3選</span>
+          </h3>
+          <ul id="result-aruaru-list" class="space-y-3"></ul>
+        </div>
+
+        <!-- 3軸バランスメーター -->
+        <div class="mt-6 bg-cream rounded-2xl border-2 border-ink p-5">
+          <h3 class="text-xl sm:text-2xl font-black text-ink mb-4 flex items-center gap-2">
+            <span>📊</span>
+            <span>あなたのプレイスタイル分析</span>
+          </h3>
+          <div id="result-meters" class="space-y-5"></div>
+        </div>
+
+        <!-- おすすめゲーム3本（候補6本からランダム抽出） -->
+        <div class="mt-7">
+          <h3 class="text-xl sm:text-2xl font-black text-ink mb-4 flex items-center gap-2">
+            <span>✨</span>
+            <span>あなたにおすすめの神ゲー3選</span>
+          </h3>
+          <div id="result-games-list" class="space-y-4"></div>
+        </div>
+
+        <!-- シェア＆保存アクション -->
+        <div class="mt-8 pt-6 border-t-2 border-dashed border-[#FDBA74] space-y-4">
+          <p class="text-center text-base sm:text-lg font-extrabold text-[#9A3412]">
+            当たってたら結果カード画像でみんなにシェアしよう！
+          </p>
+
+          <!-- メイン：画像でシェアボタン（KEPIGAME風の共有モーダルを開く） -->
+          <button
+            id="btn-open-image-share"
+            type="button"
+            class="w-full bg-coral hover:bg-[#ff4248] text-white font-heading text-2xl sm:text-3xl py-4.5 px-5 rounded-2xl pop-btn flex items-center justify-center gap-3 cursor-pointer py-4"
+          >
+            <span class="text-2xl sm:text-3xl">🖼️</span>
+            <span>画像でシェアする</span>
+          </button>
+
+          <!-- サブ：Xでテキストポスト -->
+          <button
+            id="btn-share-x"
+            type="button"
+            class="w-full bg-[#2A1810] hover:bg-[#432619] text-white font-black text-lg sm:text-xl py-3.5 px-5 rounded-2xl pop-btn flex items-center justify-center gap-3 cursor-pointer"
+          >
+            <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+            </svg>
+            <span>Xでポスト（テキストのみ）</span>
+          </button>
+
+          <!-- サブボタン行 -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+            <button
+              id="btn-copy-text"
+              type="button"
+              class="bg-white hover:bg-[#FFF7ED] text-ink font-extrabold text-lg sm:text-xl py-3.5 px-4 rounded-2xl pop-btn flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>📋</span>
+              <span>文章をコピー</span>
+            </button>
+
+            <button
+              id="btn-restart"
+              type="button"
+              class="bg-[#FFEDD5] hover:bg-tangerine hover:text-white text-ink font-extrabold text-lg sm:text-xl py-3.5 px-4 rounded-2xl pop-btn flex items-center justify-center gap-2 cursor-pointer"
+            >
+              <span>🔄</span>
+              <span>もう一度診断</span>
+            </button>
+          </div>
+
+          <div class="text-center pt-2">
+            <button
+              id="btn-open-all-types-result"
+              type="button"
+              class="text-base sm:text-lg font-bold text-[#C2410C] hover:text-ink underline decoration-2 underline-offset-4 cursor-pointer py-1.5 px-3"
+            >
+              📚 全8タイプ図鑑をチェックする
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- フッター -->
+  <footer class="w-full max-w-2xl mx-auto text-center mt-7 text-base font-bold text-[#9A3412]/80">
+    <p>🎮 あなたがハマるゲーム診断（ブラウザ完結・完全無料）</p>
+  </footer>
+
+  <!-- ==================== 画像でシェアモーダル（KEPIGAME風 3段構え） ==================== -->
+  <div id="modal-image" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-xl max-h-[92vh] overflow-y-auto custom-scroll rounded-3xl pop-card p-6 sm:p-7 animate-pop-in">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-xl sm:text-2xl font-black text-ink flex items-center gap-2">
+          <span>🖼️</span>
+          <span>画像でシェア</span>
+        </h3>
+        <button
+          id="btn-close-image-modal"
+          type="button"
+          class="w-11 h-11 rounded-full bg-[#FFEDD5] hover:bg-[#FED7AA] border-2 border-ink flex items-center justify-center font-black text-xl text-ink cursor-pointer"
+          aria-label="閉じる"
+        >
+          ✕
+        </button>
+      </div>
+
+      <!-- 画像プレビュー枠 -->
+      <div class="rounded-2xl border-2 border-ink overflow-hidden bg-cream relative min-h-[180px] flex items-center justify-center">
+        <div id="image-generating-indicator" class="py-12 text-lg font-bold text-[#9A3412]">
+          画像を作っている…
+        </div>
+        <img id="preview-card-img" src="" alt="診断結果シェアカード" class="w-full h-auto hidden" />
+      </div>
+
+      <!-- アクションボタン群 -->
+      <div class="mt-5 space-y-3">
+        <!-- 1. スマホ向けダイレクト共有（Web Share API）／PCでは画像コピー＋Xを開く -->
+        <button
+          id="btn-native-share"
+          type="button"
+          class="w-full bg-coral hover:bg-[#ff4248] text-white font-heading text-xl sm:text-2xl py-4 px-5 rounded-2xl pop-btn flex items-center justify-center gap-2.5 cursor-pointer"
+        >
+          <span>🚀</span>
+          <span id="btn-native-share-label">画像付きでシェアする</span>
+        </button>
+
+        <!-- 2. 画像を保存 ＆ 画像をコピー -->
+        <div class="grid grid-cols-2 gap-3">
+          <a
+            id="btn-download-png"
+            href="#"
+            download="gamer-type-result.png"
+            class="bg-sunny hover:bg-[#ffc642] text-ink font-extrabold text-base sm:text-lg py-3.5 px-4 rounded-2xl pop-btn flex items-center justify-center gap-2 text-center"
+          >
+            <span>⬇️</span>
+            <span>画像を保存</span>
+          </a>
+
+          <button
+            id="btn-copy-image"
+            type="button"
+            class="bg-white hover:bg-[#FFF7ED] text-ink font-extrabold text-base sm:text-lg py-3.5 px-4 rounded-2xl pop-btn flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <span>📋</span>
+            <span>画像をコピー</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 使い方の補足ガイド -->
+      <p id="share-helper-note" class="text-sm sm:text-base font-bold text-[#9A3412] text-center mt-4 leading-relaxed">
+        📱 スマホ：上のボタンからXを選ぶだけで画像付きポスト！<br />
+        💻 PC：「画像をコピー」→ Xの投稿欄で貼り付け（Ctrl+V）できます
+      </p>
+
+      <div class="mt-4 text-center">
+        <button
+          id="btn-close-image-modal-bottom"
+          type="button"
+          class="text-base font-bold text-[#9A3412] hover:text-ink underline underline-offset-4 py-1 px-4 cursor-pointer"
+        >
+          閉じる
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 全8タイプ図鑑モーダル ==================== -->
+  <div id="modal-all-types" class="fixed inset-0 z-50 hidden items-center justify-center bg-ink/60 backdrop-blur-xs p-4">
+    <div class="bg-white w-full max-w-xl max-h-[88vh] flex flex-col rounded-3xl pop-card p-6 sm:p-7 animate-pop-in">
+      <div class="flex items-center justify-between mb-4 shrink-0">
+        <h3 class="text-xl sm:text-2xl font-black text-ink flex items-center gap-2">
+          <span>📚</span>
+          <span>全8ゲーマータイプ図鑑</span>
+        </h3>
+        <button
+          id="btn-close-all-types"
+          type="button"
+          class="w-11 h-11 rounded-full bg-[#FFEDD5] hover:bg-[#FED7AA] border-2 border-ink flex items-center justify-center font-black text-xl text-ink cursor-pointer"
+          aria-label="閉じる"
+        >
+          ✕
+        </button>
+      </div>
+
+      <div id="all-types-list" class="overflow-y-auto custom-scroll space-y-3.5 pr-1 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- ==================== トースト通知（alert代替） ==================== -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden bg-ink text-white font-extrabold text-base sm:text-lg px-6 py-3.5 rounded-full border-2 border-sunny shadow-lg text-center max-w-[90vw]"
+  >
+    通知メッセージ
+  </div>
+
+  <!-- ==================== 非表示Canvas（1200x630 画像生成用） ==================== -->
+  <canvas id="share-canvas" width="1200" height="630" class="hidden"></canvas>
+
+  <!-- ==================== アプリケーションロジック ==================== -->
+  <script>
+    'use strict';
+
+    // ============================================================
+    // 1. 質問データ（全10問：無意識のゲーマーあるある行動から3軸を分析）
+    // sm: 正=ソロ(S) / 負=マルチ(M)
+    // hc: 正=ヒリつき挑戦(H) / 負=マイペース自由(C)
+    // tp: 正=物語・世界観(T) / 負=育成・システム(P)
+    // ============================================================
+    const QUESTIONS = [
+      {
+        scene: 'レアアイテムの使いどころ',
+        emoji: '🧪',
+        html: '<span class="chunk">ラスボス戦の直前、</span><span class="chunk">超レアな全回復アイテム</span><span class="chunk">（エリクサー等）が</span><span class="chunk">手元にある。</span><span class="chunk">どうする？</span>',
+        choices: [
+          {
+            label: 'もったいなくて使えず、結局エンディングまで温存する',
+            short: '最後まで温存してしまう',
+            insight: '自分のペースでじっくりリソースを抱え込む、典型的なソロ没入＆管理気質がモロに出ています。',
+            scores: { sm: 2, hc: -1, tp: -1 },
+          },
+          {
+            label: '「ここぞ！」のピンチで迷わず切って劇的に逆転する',
+            short: 'ここぞのピンチで劇的に切る',
+            insight: 'ギリギリの勝負とドラマチックな展開に脳汁が出るタイプだと一発でバレました。',
+            scores: { sm: 1, hc: 2, tp: 2 },
+          },
+          {
+            label: '仲間に「使うよ！」と声をかけてピンチを救いたい',
+            short: '仲間を救うために使う',
+            insight: '誰かと背中を預け合ってピンチを乗り越える瞬間に一番熱くなる気質ですね。',
+            scores: { sm: -2, hc: 1, tp: 1 },
+          },
+          {
+            label: 'そもそもアイテムの効果や入手効率を検証して遊びたい',
+            short: '効果や効率を検証して遊ぶ',
+            insight: '物語の進行より「仕様やシステムの最適解」にワクワクしてしまう研究肌です。',
+            scores: { sm: 0, hc: 1, tp: -2 },
+          },
+        ],
+      },
+      {
+        scene: '長めのチュートリアル',
+        emoji: '📖',
+        html: '<span class="chunk">新作ゲームを始めたら、</span><span class="chunk">操作説明や世界観の</span><span class="chunk">導入がちょっと長め。</span><span class="chunk">あなたの反応は？</span>',
+        choices: [
+          {
+            label: '世界観の伏線かも！と一字一句じっくり読み込む',
+            short: '伏線を逃さず一字一句読む',
+            insight: '導入のテキストから世界観にどっぷり浸かりたい、生粋のストーリー重視派です。',
+            scores: { sm: 2, hc: -1, tp: 3 },
+          },
+          {
+            label: 'ボタン連打で飛ばして、まず動かしながら体で覚える',
+            short: '飛ばして体で覚える',
+            insight: '理屈より「まず実戦でヒリつきたい！」というアクション・勝負脳が隠せていません。',
+            scores: { sm: -1, hc: 2, tp: -2 },
+          },
+          {
+            label: '「ここ自由度高そうだな」と寄り道や裏ワザを試す',
+            short: 'すぐ寄り道や裏ワザを試す',
+            insight: '決められたレールより、自分で遊び方を開拓していく自由さに惹かれるタイプです。',
+            scores: { sm: 1, hc: -2, tp: -2 },
+          },
+          {
+            label: 'フレンドと通話しながら「長いね〜w」とツッコミつつ進める',
+            short: '通話でツッコミつつ進める',
+            insight: 'ゲーム単体だけでなく「誰かと一緒にツッコミ合う時間」ごと楽しむタイプですね。',
+            scores: { sm: -3, hc: -1, tp: 1 },
+          },
+        ],
+      },
+      {
+        scene: '強すぎるボスに遭遇',
+        emoji: '👹',
+        html: '<span class="chunk">何回挑んでも勝てない</span><span class="chunk">強敵ボスにぶつかった！</span><span class="chunk">そのとき取る行動は？</span>',
+        choices: [
+          {
+            label: '行動パターンを全部覚えて、低レベルのまま意地で倒す',
+            short: '動きを覚えて意地で倒す',
+            insight: '理不尽な壁をプレイヤースキルでねじ伏せる快感を知ってしまっている挑戦者です。',
+            scores: { sm: 2, hc: 3, tp: 1 },
+          },
+          {
+            label: '一旦引き返して、レベル上げや最強装備を作って無双する',
+            short: '育成＆最強装備で無双する',
+            insight: '準備と育成をコツコツ積み上げて、圧倒的な数値で解決するのがたまらないタイプです。',
+            scores: { sm: 1, hc: -2, tp: -2 },
+          },
+          {
+            label: 'フレンドを呼んで「助けて〜！」とワイワイ共闘する',
+            short: 'フレンドを呼んで共闘する',
+            insight: '一人で黙々とやるより、ピンチを仲間と共有して笑い飛ばすのが一番楽しい人です。',
+            scores: { sm: -3, hc: 1, tp: 1 },
+          },
+          {
+            label: '攻略法や裏ワザを調べて、一番スマートな戦術で勝つ',
+            short: '最適な戦術を調べて勝つ',
+            insight: '根性論より「知識とビルドで勝つ」合理的な攻略マインドを持っています。',
+            scores: { sm: 0, hc: 2, tp: -2 },
+          },
+        ],
+      },
+      {
+        scene: '分かれ道と宝箱',
+        emoji: '🗺️',
+        html: '<span class="chunk">ダンジョンの分かれ道。</span><span class="chunk">片方は明らかに</span><span class="chunk">ストーリーが進む道。</span><span class="chunk">まずどっちへ行く？</span>',
+        choices: [
+          {
+            label: '絶対に逆の道へ行って、宝箱や隠し要素を回収する',
+            short: '逆の道で宝箱を全回収',
+            insight: '取り逃しを許せない探索欲と、隅々まで遊び尽くすこだわりが透けて見えました。',
+            scores: { sm: 2, hc: -1, tp: -1 },
+          },
+          {
+            label: '話の続きが気になりすぎるので、一直線に本筋へ進む',
+            short: '話が気になって一直線',
+            insight: '目の前のアイテムより「次に何が起きるか」の物語に心を掴まれるタイプです。',
+            scores: { sm: 1, hc: 0, tp: 3 },
+          },
+          {
+            label: '仲間と「こっち怪しくない？」と相談してノリで決める',
+            short: '仲間と相談してノリで決める',
+            insight: '正解ルートより「みんなで迷ったりハプニングが起きたりする過程」を楽しむ人です。',
+            scores: { sm: -2, hc: -2, tp: 1 },
+          },
+          {
+            label: '先に強敵がいそうな危険なルートから突っ込んでみる',
+            short: 'あえて危険なルートへ突撃',
+            insight: '安全策よりスリルとリターンを求めてしまう、生粋のチャレンジャー気質です。',
+            scores: { sm: -1, hc: 3, tp: -1 },
+          },
+        ],
+      },
+      {
+        scene: 'キャラメイク画面',
+        emoji: '🎨',
+        html: '<span class="chunk">ゲーム開始前の</span><span class="chunk">キャラメイク画面。</span><span class="chunk">気づいたら何してる？</span>',
+        choices: [
+          {
+            label: '世界観に合う設定まで脳内で作って、1時間以上こだわる',
+            short: '脳内設定まで作って1時間',
+            insight: '主人公に感情移入して物語を生き切る、没入感モンスターの素質がバッチリです。',
+            scores: { sm: 2, hc: -1, tp: 3 },
+          },
+          {
+            label: '見た目より「初期ステータスや最強ビルド」を真っ先に確認',
+            short: '見た目より初期ステ重視',
+            insight: 'スタート前からすでに効率と最適解の計算が始まっているガチ攻略脳ですね。',
+            scores: { sm: 0, hc: 2, tp: -3 },
+          },
+          {
+            label: 'フレンドを笑わせるために、あえてネタ全開の見た目にする',
+            short: '笑わせるためネタ見た目',
+            insight: 'マルチの空気を一瞬で盛り上げられる、パーティーのムードメーカー気質です。',
+            scores: { sm: -3, hc: -2, tp: 0 },
+          },
+          {
+            label: 'デフォルトのままサクッと始めて、すぐ本編へ飛び込む',
+            short: 'デフォルトで即本編へ',
+            insight: '細かい準備より、まずはフィールドに出て手を動かしたい直感プレイヤーです。',
+            scores: { sm: -1, hc: 2, tp: 0 },
+          },
+        ],
+      },
+      {
+        scene: '深夜2時のやめどき',
+        emoji: '🌙',
+        html: '<span class="chunk">「あとちょっとだけ…」で</span><span class="chunk">気づけば深夜2時。</span><span class="chunk">手が止まらない理由は？</span>',
+        choices: [
+          {
+            label: '物語の展開が熱すぎて、この章が終わるまで寝られない',
+            short: '物語が熱すぎて寝られない',
+            insight: '映画や小説を超える感情体験をゲームに求めていることがハッキリ出ました。',
+            scores: { sm: 2, hc: 0, tp: 3 },
+          },
+          {
+            label: '「もう1戦だけ！勝って終わる！」が5連敗して止まらない',
+            short: '勝つまで終われず連戦',
+            insight: '負けず嫌いで、あと一歩の悔しさが次の1戦へのガソリンになるタイプです。',
+            scores: { sm: -2, hc: 3, tp: -1 },
+          },
+          {
+            label: '拠点の整理や素材集めが楽しすぎて時間が溶けている',
+            short: '拠点整理・素材集めで溶ける',
+            insight: '戦闘より「自分だけの箱庭が少しずつ整っていく感覚」に無限に浸れる沼タイプです。',
+            scores: { sm: 2, hc: -3, tp: -2 },
+          },
+          {
+            label: 'フレンドとの通話が盛り上がりすぎて解散タイミングを逃した',
+            short: '通話が楽しくて解散できない',
+            insight: 'ゲームそのものが「最高のたまり場」になっている生粋のマルチ派ですね。',
+            scores: { sm: -3, hc: -1, tp: 1 },
+          },
+        ],
+      },
+      {
+        scene: '対戦・協力でのハプニング',
+        emoji: '💥',
+        html: '<span class="chunk">マルチプレイ中、</span><span class="chunk">味方が盛大にやらかして</span><span class="chunk">全滅のピンチ！</span><span class="chunk">内心どう思う？</span>',
+        choices: [
+          {
+            label: '「うわ何やってんのwww」と爆笑して最高の思い出になる',
+            short: '爆笑して最高の思い出に',
+            insight: '勝ち負け以上に「その場が笑いで包まれるカオス」を愛するエンタメ気質です。',
+            scores: { sm: -2, hc: -3, tp: 1 },
+          },
+          {
+            label: '「任せろ、俺が立て直す！」と逆にアドレナリンが出る',
+            short: '俺が立て直すと燃える',
+            insight: '絶体絶命のクラッチ局面でこそ真価を発揮する、熱いヒーロー気質ですね。',
+            scores: { sm: -2, hc: 3, tp: 1 },
+          },
+          {
+            label: '正直ちょっと気を使うので、やっぱりソロの方が気がラクかも',
+            short: '正直ソロの方が気がラク',
+            insight: '他人のペースに振り回されず、自分の世界を完璧にコントロールしたいソロ派です。',
+            scores: { sm: 3, hc: -1, tp: 0 },
+          },
+          {
+            label: '「次のリトライはこう動こう」と即座に作戦を組み立てる',
+            short: '即座に次の作戦を立てる',
+            insight: 'ミスを感情ではなく「次への改善データ」に変えられる冷静な戦略家です。',
+            scores: { sm: -1, hc: 2, tp: -2 },
+          },
+        ],
+      },
+      {
+        scene: '街のNPCとの会話',
+        emoji: '🏘️',
+        html: '<span class="chunk">新しい街に到着！</span><span class="chunk">たくさんの住民（NPC）が</span><span class="chunk">歩いている。</span><span class="chunk">まず何をする？</span>',
+        choices: [
+          {
+            label: '全員に話しかけて、セリフの変化や裏設定までチェックする',
+            short: '全NPCに話しかけて確認',
+            insight: '開発者が仕込んだ細かい世界観の作り込みを愛でる、解像度の高い旅人です。',
+            scores: { sm: 2, hc: -2, tp: 3 },
+          },
+          {
+            label: '真っ先に武器屋・スキル屋へ直行して戦力を更新する',
+            short: '真っ先に武器屋へ直行',
+            insight: '雑談より強さ！キャラが強化されていく手応えに一番ワクワクするタイプです。',
+            scores: { sm: 0, hc: 1, tp: -3 },
+          },
+          {
+            label: '屋根に登れるか、変なバグや隠し部屋がないか試す',
+            short: '屋根登りや隠し部屋を実験',
+            insight: 'ゲームの「枠の外」で遊ぶのが大好きな、自由発想のサンドボックス脳です。',
+            scores: { sm: 0, hc: -2, tp: -2 },
+          },
+          {
+            label: '早く次のバトルやダンジョンへ行きたいので必要最低限で済ます',
+            short: '必要最低限で次の戦場へ',
+            insight: '街はあくまで補給地点。本番のバトルや勝負のテンポを重視するタイプです。',
+            scores: { sm: -1, hc: 3, tp: 0 },
+          },
+        ],
+      },
+      {
+        scene: '神ゲー認定の瞬間',
+        emoji: '✨',
+        html: '<span class="chunk">「うわ、このゲーム</span><span class="chunk">マジで神ゲーだわ…」と</span><span class="chunk">鳥肌が立つのは</span><span class="chunk">どんな瞬間？</span>',
+        choices: [
+          {
+            label: '伏線が一気に回収されて、エンディングで泣きそうになったとき',
+            short: '伏線回収＆感動の結末',
+            insight: 'クリア後の余韻まで含めて、一生心に残る物語体験を求めるロマン派です。',
+            scores: { sm: 2, hc: 0, tp: 3 },
+          },
+          {
+            label: '何時間も負けた強敵を、ギリギリ紙一重で倒しきったとき',
+            short: '強敵を紙一重で倒した瞬間',
+            insight: '苦戦した時間が長いほど、勝利の瞬間の脳汁が倍増するガチ挑戦者です。',
+            scores: { sm: 1, hc: 3, tp: 0 },
+          },
+          {
+            label: '自分の考えたコンボや拠点システムが完璧にハマったとき',
+            short: '自作のビルドや仕組みが完成',
+            insight: '試行錯誤して自分だけの「最強の仕組み」を作り上げる瞬間が一番の快感ですね。',
+            scores: { sm: 1, hc: -1, tp: -3 },
+          },
+          {
+            label: '友達と叫びながら奇跡の逆転劇を決めてハイタッチしたとき',
+            short: '友達と奇跡の逆転で絶叫',
+            insight: '一人で噛みしめるより、誰かと熱狂を分かち合う瞬間に一番の幸せを感じます。',
+            scores: { sm: -3, hc: 1, tp: 1 },
+          },
+        ],
+      },
+      {
+        scene: '休日の理想の過ごし方',
+        emoji: '☕',
+        html: '<span class="chunk">予定がまったくない休日。</span><span class="chunk">1日中ゲームできるなら、</span><span class="chunk">どんなスタイルが最高？</span>',
+        choices: [
+          {
+            label: '部屋を暗くしてヘッドホン装着。別世界にどっぷり没入する',
+            short: '部屋を暗くして別世界へ',
+            insight: '現実を完全に忘れて物語や冒険にダイブする、極上のソロ没入スタイルです。',
+            scores: { sm: 3, hc: 0, tp: 2 },
+          },
+          {
+            label: 'お菓子と飲み物を用意して、のんびり育成や建築を進める',
+            short: 'お菓子片手にのんびり育成',
+            insight: '誰にも急かされず、マイペースにコツコツ積み上げる癒やしの時間が最高ですね。',
+            scores: { sm: 2, hc: -3, tp: -2 },
+          },
+          {
+            label: 'ランクマッチや高難度に集中して、昨日より上手くなる',
+            short: 'ランクや高難度で腕を磨く',
+            insight: '「成長」と「勝利」の手応えが、何よりのモチベーションになるストイック派です。',
+            scores: { sm: -1, hc: 3, tp: -2 },
+          },
+          {
+            label: '昼から夜まで友達と集まって、色んなゲームをハシゴする',
+            short: '友達と集まってワイワイ',
+            insight: 'みんなで笑って騒げるならジャンル不問！最高のパーティー気質です。',
+            scores: { sm: -3, hc: -2, tp: 1 },
+          },
+        ],
+      },
+    ];
+
+    // ============================================================
+    // 2. 8つのゲーマータイプ定義（各タイプ6本・全48本の超有名タイトル）
+    // ============================================================
+    const GAMER_TYPES = {
+      'S-H-T': {
+        code: 'S-H-T',
+        name: '魂を削るストーリー攻略家',
+        emoji: '⚔️',
+        color: '#EF4444',
+        lightBg: '#FEF2F2',
+        catchphrase: '強敵と重厚な物語に魂が震える孤高の主人公',
+        description:
+          '一人きりの空間で、手に汗握る強敵との戦いと心を揺さぶる物語にどっぷり浸かりたいタイプ。苦戦すればするほどクリア時の感動が何倍にも膨れ上がり、エンディング後はしばらく余韻で動けなくなります。',
+        aruaru: [
+          'ラスボス戦のBGMが神すぎて、わざと少し長引かせたことがある',
+          'クリア後の喪失感がデカすぎて、しばらく次のゲームに入れない',
+          '「ここで回復したら負けな気がする」と謎の縛りを入れがち',
+        ],
+        games: [
+          {
+            title: 'ゼルダの伝説 ブレス オブ ザ ワイルド',
+            platforms: ['Switch'],
+            reason: '広大なハイラルを自分の足で切り拓き、強敵や謎を解き明かす冒険の達成感が別格。',
+          },
+          {
+            title: 'ELDEN RING（エルデンリング）',
+            platforms: ['PS5 / PS4', 'PC'],
+            reason: '圧倒的な強敵を乗り越えた瞬間の脳汁と、断片から紐解く壮大なダークファンタジーが刺さる。',
+          },
+          {
+            title: 'ファイナルファンタジーVII リメイク',
+            platforms: ['PS5 / PS4', 'PC'],
+            reason: '戦略性の高いアクションバトルと、映画級の演出で描かれる重厚なドラマに没入できる。',
+          },
+          {
+            title: 'Ghost of Tsushima（ゴースト オブ ツシマ）',
+            platforms: ['PS5 / PS4', 'PC'],
+            reason: '息を呑むほど美しい対馬の風景と、一撃必殺の緊張感あふれる剣戟アクションが心を揺さぶる。',
+          },
+          {
+            title: 'NieR:Automata（ニーア オートマタ）',
+            platforms: ['Switch', 'PS4', 'PC'],
+            reason: '爽快なスタイリッシュアクションと、心に深く刺さる切ない物語・名曲の余韻が忘れられない。',
+          },
+          {
+            title: 'バイオハザード RE:4',
+            platforms: ['PS5 / PS4', 'PC'],
+            reason: '限られた弾薬とギリギリのパリィで死地を切り抜ける、極上のサバイバルアクション体験。',
+          },
+        ],
+      },
+      'S-H-P': {
+        code: 'S-H-P',
+        name: '完璧主義の攻略マシーン',
+        emoji: '🧠',
+        color: '#EA580C',
+        lightBg: '#FFF7ED',
+        catchphrase: '最適解と最強ビルドで理不尽をねじ伏せる頭脳派',
+        description:
+          '感情論よりロジックと検証！スキル構成・装備・立ち回りを突き詰め、高難度の壁をスマートに突破することに最高の快感を覚えるタイプ。気づけば攻略メモやダメージ計算を始めています。',
+        aruaru: [
+          'プレイ時間と同じくらい、ビルド構成やスキル表を眺めている',
+          '「とりあえずクリア」では満足できず、Sランクやノーダメを狙う',
+          '効率のいい周回ルートを思いついた瞬間、眠気が吹き飛ぶ',
+        ],
+        games: [
+          {
+            title: 'SEKIRO: SHADOWS DIE TWICE',
+            platforms: ['PS4', 'PC'],
+            reason: '純粋な腕前とパターン攻略がすべて。弾きが完璧に決まったときの快感は唯一無二。',
+          },
+          {
+            title: 'ポケットモンスター スカーレット・バイオレット',
+            platforms: ['Switch'],
+            reason: '育成・パーティ構築・読み合いの奥深さが底なし。最強の組み合わせを考えるだけで無限に遊べる。',
+          },
+          {
+            title: 'ファイアーエムブレム 風花雪月',
+            platforms: ['Switch'],
+            reason: 'ユニットの育成方針から一手先の戦術まで、緻密な計算がピタッとハマる快感がたまらない。',
+          },
+          {
+            title: 'DARK SOULS（ダークソウル）',
+            platforms: ['Switch', 'PS4', 'PC'],
+            reason: '死んで覚える攻略の原点。マップ構造やステ振りを突き詰めて難所を突破する達成感が格別。',
+          },
+          {
+            title: 'デビル メイ クライ 5',
+            platforms: ['PS5 / PS4', 'PC'],
+            reason: 'コンボを組み立ててスタイリッシュランクSSSを叩き出す、極限のアクション研究が止まらない。',
+          },
+          {
+            title: 'ピクミン4',
+            platforms: ['Switch'],
+            reason: '見た目は可愛いのに中身はガチの効率化パズル！完璧な「ダンドリ」が決まった瞬間が気持ち良すぎる。',
+          },
+        ],
+      },
+      'S-C-T': {
+        code: 'S-C-T',
+        name: '世界観に溶け込む旅人',
+        emoji: '📖',
+        color: '#F59E0B',
+        lightBg: '#FFFBEB',
+        catchphrase: '物語・音楽・風景を丸ごと味わう極上の没入派',
+        description:
+          'せかされる競争より、自分のペースで物語の隅々まで旅したいロマン派。街の住民のちょっとした一言や、夕焼けのフィールドを歩く時間だけで「この世界に来てよかった」と幸せを感じられます。',
+        aruaru: [
+          '本筋そっちのけで、街の住民全員に話しかけたり風景を撮ったりする',
+          'お気に入りのシーンやBGMが流れると、コントローラーを置いて聴き入る',
+          '選択肢でキャラを傷つけたくなくて、本気で3分くらい悩む',
+        ],
+        games: [
+          {
+            title: 'ドラゴンクエストXI 過ぎ去りし時を求めて',
+            platforms: ['Switch', 'PS4', 'PC'],
+            reason: '王道にして最高峰の冒険と仲間たちとの絆。自分のペースでじっくり泣ける不朽の名作。',
+          },
+          {
+            title: 'ファイナルファンタジーX',
+            platforms: ['Switch', 'PS4', 'PC'],
+            reason: '幻想的な世界観、切なすぎる物語、心に刻まれる名曲の数々が一生の思い出になる。',
+          },
+          {
+            title: 'ペルソナ5 ザ・ロイヤル',
+            platforms: ['Switch', 'PS5 / PS4', 'PC'],
+            reason: 'スタイリッシュな日常と仲間との絆、怒涛のストーリー展開に100時間あっという間に溶ける。',
+          },
+          {
+            title: 'クロノ・トリガー',
+            platforms: ['SFC', 'PC', 'スマホ'],
+            reason: '時空を超えて世界を救う冒険の金字塔。テンポ抜群の物語と名曲に今でも心が震える。',
+          },
+          {
+            title: 'MOTHER2 ギーグの逆襲',
+            platforms: ['SFC', 'Switch'],
+            reason: '笑えてちょっと切ないセリフ回しと独特の空気感。街の人全員に話しかけたくなる名作RPG。',
+          },
+          {
+            title: 'UNDERTALE（アンダーテイル）',
+            platforms: ['Switch', 'PS4', 'PC'],
+            reason: '誰も傷つけない選択ができる優しい世界。個性豊かなキャラと鳥肌級の演出が心に刺さる。',
+          },
+        ],
+      },
+      'S-C-P': {
+        code: 'S-C-P',
+        name: '時間が溶ける無限クラフト沼',
+        emoji: '🌱',
+        color: '#FB923C',
+        lightBg: '#FFF7ED',
+        catchphrase: '「あとちょっと」で朝になるコツコツ開拓の達人',
+        description:
+          '誰にも邪魔されず、素材を集めて拠点を広げ、理想の箱庭をコツコツ作り上げるのが至福のタイプ。戦闘よりも「整理整頓・収集・自動化」に脳が喜びを感じ、気づくと外が明るくなっています。',
+        aruaru: [
+          '「チェストの中身を綺麗に整理するだけ」で1時間が消える',
+          '物語を進めるより、理想の家や街のレイアウトに本気を出しがち',
+          '「あと1日だけ進めて寝よう」を5回繰り返して夜が明ける',
+        ],
+        games: [
+          {
+            title: 'Minecraft（マインクラフト）',
+            platforms: ['Switch', 'PS4', 'PC', 'スマホ'],
+            reason: '採掘・建築・回路づくりまで自由度無限大。自分の世界をコツコツ広げる沼の王様。',
+          },
+          {
+            title: 'あつまれ どうぶつの森',
+            platforms: ['Switch'],
+            reason: '島クリエイトや家具集め、図鑑コンプまで、自分のペースで理想の暮らしを極められる。',
+          },
+          {
+            title: 'ドラゴンクエストビルダーズ2',
+            platforms: ['Switch', 'PS4', 'PC'],
+            reason: 'ブロック建築の楽しさとRPGの達成感が完璧に融合。住民たちが喜ぶ姿に手が止まらない。',
+          },
+          {
+            title: 'Stardew Valley（スターデューバレー）',
+            platforms: ['Switch', 'PS4', 'PC', 'スマホ'],
+            reason: '農場づくり・釣り・鉱山探検・住民との交流まで「あと1日」が止まらない究極のスローライフ沼。',
+          },
+          {
+            title: 'テラリア（Terraria）',
+            platforms: ['Switch', 'PS4', 'PC', 'スマホ'],
+            reason: '地下を掘り進めてレア素材を集め、拠点と装備をどんどん強化していく中毒性がヤバい。',
+          },
+          {
+            title: 'パルワールド（Palworld）',
+            platforms: ['PS5', 'PC'],
+            reason: '不思議な生き物「パル」を集めて拠点の作業を自動化！気づけば何十時間も溶けている開拓沼。',
+          },
+        ],
+      },
+      'M-H-T': {
+        code: 'M-H-T',
+        name: '背中を預ける共闘ヒーロー',
+        emoji: '🤝',
+        color: '#F97316',
+        lightBg: '#FFF7ED',
+        catchphrase: '仲間とピンチを乗り越える熱い連携に燃えるタイプ',
+        description:
+          '一人では絶対に倒せない強敵を、仲間との連携やピンチの救出劇で打ち破る瞬間に一番アツくなれるタイプ。味方をカバーしたり、奇跡の逆転劇を共有したりするドラマが何よりの好物です。',
+        aruaru: [
+          '自分が主役になるより、ピンチの仲間をギリギリ救えたときが一番気持ちいい',
+          '息の合った連携が決まった瞬間、ボイスチャットで大歓声を上げがち',
+          '「あと1ミリだったのに！」と惜敗したときほど、もう1戦の熱が上がる',
+        ],
+        games: [
+          {
+            title: 'モンスターハンターライズ：サンブレイク',
+            platforms: ['Switch', 'PS5 / PS4', 'PC'],
+            reason: '巨大なモンスターを仲間と役割分担して狩る爽快感と、ギリギリでの粉塵カバーが熱すぎる。',
+          },
+          {
+            title: 'スプラトゥーン3',
+            platforms: ['Switch'],
+            reason: 'ナワバリもサーモンランも仲間との連携が命。残り数秒の逆転劇にアドレナリン全開。',
+          },
+          {
+            title: 'ファイナルファンタジーXIV',
+            platforms: ['PS5 / PS4', 'PC'],
+            reason: '仲間と挑む大迫力のボス戦と、泣けるほど重厚なメインストーリーを両方味わえる。',
+          },
+          {
+            title: '原神',
+            platforms: ['PS5 / PS4', 'PC', 'スマホ'],
+            reason: '広大な幻想世界を冒険しつつ、マルチで元素反応を連携させて強敵を倒す爽快感が最高。',
+          },
+          {
+            title: 'ドラゴンクエストX オンライン',
+            platforms: ['Switch', 'PS4', 'PC'],
+            reason: '仲間とパーティを組んで挑む強敵バトルと、シリーズ屈指の泣ける物語を一緒に味わえる。',
+          },
+          {
+            title: 'Dead by Daylight（デッドバイデイライト）',
+            platforms: ['Switch', 'PS5 / PS4', 'PC'],
+            reason: '絶体絶命の仲間をギリギリで救助して全員で脱出した瞬間の熱いドラマがクセになる。',
+          },
+        ],
+      },
+      'M-H-P': {
+        code: 'M-H-P',
+        name: '勝利に飢えた競技ジャンキー',
+        emoji: '🏆',
+        color: '#DC2626',
+        lightBg: '#FEF2F2',
+        catchphrase: '読み合いと上達の手応えで脳汁を出す勝負師',
+        description:
+          '対人戦のヒリつく読み合い、一瞬の判断、昨日より確実に上手くなっている実感——それがあなたのガソリン！負けると本気で悔しいからこそ、勝った瞬間の快感から抜け出せないストイックな勝負師です。',
+        aruaru: [
+          '「勝って終わる！」と決めた日に限って連敗し、意地でやめられない',
+          'プロや上手い人の動画を見て「なるほど！」とすぐ実戦で試したくなる',
+          '一瞬の読み勝ちや逆転KOが決まったときの快感だけで1週間生きられる',
+        ],
+        games: [
+          {
+            title: '大乱闘スマッシュブラザーズ SPECIAL',
+            platforms: ['Switch'],
+            reason: '誰でも遊べて奥深さは底なし。1対1の熱い読み合いと撃墜の爽快感は格別。',
+          },
+          {
+            title: 'Apex Legends（エーペックスレジェンズ）',
+            platforms: ['Switch', 'PS5 / PS4', 'PC'],
+            reason: 'スピード感あふれる撃ち合いと立ち回りの戦略性。チャンピオンを取った瞬間の脳汁が段違い。',
+          },
+          {
+            title: 'ストリートファイター6',
+            platforms: ['PS5 / PS4', 'PC'],
+            reason: '純粋な1対1の駆け引きの最高峰。初心者でも必殺技が出しやすく、上達の実感が止まらない。',
+          },
+          {
+            title: 'VALORANT（ヴァロラント）',
+            platforms: ['PS5', 'PC'],
+            reason: '一瞬のエイムとスキルを使った頭脳戦が交錯するタクティカルFPS。クラッチ勝利の快感が凄まじい。',
+          },
+          {
+            title: 'フォートナイト（Fortnite）',
+            platforms: ['Switch', 'PS5 / PS4', 'PC'],
+            reason: '建築と撃ち合いのスピード勝負！100人の頂点「ビクロイ」を掴む瞬間まで手が止まらない。',
+          },
+          {
+            title: 'League of Legends（リーグ・オブ・レジェンド）',
+            platforms: ['PC'],
+            reason: '5対5の極限の戦略バトル。知識・判断・操作のすべてが噛み合ったときの無双感が別次元。',
+          },
+        ],
+      },
+      'M-C-T': {
+        code: 'M-C-T',
+        name: '思い出製造パーティーリーダー',
+        emoji: '🎉',
+        color: '#EC4899',
+        lightBg: '#FDF2F8',
+        catchphrase: '勝ち負けより「みんなで笑った記憶」が宝物',
+        description:
+          'ゲームの腕前なんて二の次！友達や家族と集まって、ちょっとしたハプニングに爆笑したり、ワイワイ喋りながら冒険したりする時間そのものが大好きなムードメーカー。あなたがいると場が明るくなります。',
+        aruaru: [
+          'ゲームに負けても「今の面白かったからOK！」と笑い飛ばせる',
+          'みんなで遊べる新作が出ると、真っ先に友達を誘いたくなる',
+          '実はゲーム内容より、通話や雑談が楽しくて起動している日もある',
+        ],
+        games: [
+          {
+            title: 'マリオカート8 デラックス',
+            platforms: ['Switch'],
+            reason: '誰と遊んでも絶対に盛り上がる定番中の定番。ゴール直前のアイテム逆転で大爆笑必至。',
+          },
+          {
+            title: '桃太郎電鉄 ～昭和 平成 令和も定番！～',
+            platforms: ['Switch'],
+            reason: 'キングボンビー襲来に全員で絶叫！友情が試される（？）最高の思い出メーカー。',
+          },
+          {
+            title: 'スーパー マリオパーティ ジャンボリー',
+            platforms: ['Switch'],
+            reason: 'ミニゲームもスゴロクもボリューム満点。集まった瞬間から笑顔が絶えないパーティーの王道。',
+          },
+          {
+            title: 'スーパーマリオブラザーズ ワンダー',
+            platforms: ['Switch'],
+            reason: '予想外のワンダー演出にみんなで「えっ！？」と大騒ぎ。助け合いながら楽しく冒険できる。',
+          },
+          {
+            title: '世界のアソビ大全51',
+            platforms: ['Switch'],
+            reason: 'ヨットや大富豪、ボウリングまで定番遊びが51種！お喋りしながら一生遊べる万能ソフト。',
+          },
+          {
+            title: 'Nintendo Switch Sports',
+            platforms: ['Switch'],
+            reason: 'コントローラーを振ってテニスやチャンバラ！体ごと動かして全員で盛り上がれる体感パーティー。',
+          },
+        ],
+      },
+      'M-C-P': {
+        code: 'M-C-P',
+        name: 'カオスを楽しむお祭りプレイヤー',
+        emoji: '🎢',
+        color: '#F43F5E',
+        lightBg: '#FFF1F2',
+        catchphrase: '予想外の展開とハプニングに一番ワクワクする自由人',
+        description:
+          'きっちり決まった攻略より、「これ試したらどうなるんだろう？」「うわ、大惨事になったwww」という予想外の展開を全力で楽しむエンタメ脳の持ち主。自由度の高いマルチ空間で真価を発揮します。',
+        aruaru: [
+          '普通のクリア方法より、わざと変な作戦やネタプレイを試して笑わせたい',
+          '物理挙動がバグったり味方ごと吹き飛んだりすると、腹を抱えて笑う',
+          '「とりあえずやってみようぜ！」のノリで場をカオスに導きがち',
+        ],
+        games: [
+          {
+            title: 'Among Us（アモングアス）',
+            platforms: ['Switch', 'PS5 / PS4', 'PC', 'スマホ'],
+            reason: '疑心暗鬼とまさかの裏切り、絶妙な言い訳バトルで毎回ドラマと爆笑が生まれる。',
+          },
+          {
+            title: 'Fall Guys（フォールガイズ）',
+            platforms: ['Switch', 'PS5 / PS4', 'PC'],
+            reason: 'ドタバタ障害物レースで押し合いへし合い！予想外の吹っ飛び方に笑いが止まらない。',
+          },
+          {
+            title: 'Overcooked! 2（オーバークック2）',
+            platforms: ['Switch', 'PS4', 'PC'],
+            reason: 'キッチンが大炎上＆大パニック！仲間と叫びながら料理をさばくカオス協力ゲームの金字塔。',
+          },
+          {
+            title: 'ヒューマン フォール フラット',
+            platforms: ['Switch', 'PS5 / PS4', 'PC', 'スマホ'],
+            reason: 'ふにゃふにゃキャラで物理パズル！味方を掴んで一緒に落下するお約束のカオスが最高。',
+          },
+          {
+            title: 'PICO PARK（ピコパーク）',
+            platforms: ['Switch', 'PC'],
+            reason: '誰か1人のミスで全員やり直し！息が合わないほど笑いが止まらないカオス協力アクション。',
+          },
+          {
+            title: 'スーパーボンバーマン R2',
+            platforms: ['Switch', 'PS5 / PS4', 'PC'],
+            reason: '自爆も巻き込みも日常茶飯事！シンプルルールなのに毎回大乱戦になるお祭りバトルの定番。',
+          },
+        ],
+      },
+    };
+
+    // 選択肢の1〜4バッジカラー設定（明るく元気な暖色4色に色分け）
+    const CHOICE_STYLES = [
+      { number: '1', bg: 'bg-white hover:bg-[#FEF2F2]', badge: 'bg-[#EF4444] text-white' },
+      { number: '2', bg: 'bg-white hover:bg-[#FFF7ED]', badge: 'bg-[#F97316] text-white' },
+      { number: '3', bg: 'bg-white hover:bg-[#FFFBEB]', badge: 'bg-[#F59E0B] text-white' },
+      { number: '4', bg: 'bg-white hover:bg-[#FDF2F8]', badge: 'bg-[#EC4899] text-white' },
+    ];
+
+    // ============================================================
+    // 3. アプリケーション状態管理
+    // ============================================================
+    const state = {
+      currentIndex: 0,
+      answers: [], // 選んだ選択肢のインデックス（0〜3）
+      resultTypeCode: null,
+      selectedGames: [], // 6本の中からランダムに選ばれた3本
+      axisPercentages: { sm: 50, hc: 50, tp: 50 },
+      pickedInsights: [],
+      shareImageBlob: null,
+      shareImageDataUrl: null,
+    };
+
+    // ============================================================
+    // 4. DOM要素の取得
+    // ============================================================
+    const screenStart = document.getElementById('screen-start');
+    const screenQuiz = document.getElementById('screen-quiz');
+    const screenLoading = document.getElementById('screen-loading');
+    const screenResult = document.getElementById('screen-result');
+
+    const elProgressBadge = document.getElementById('quiz-progress-badge');
+    const elSceneBadge = document.getElementById('quiz-scene-badge');
+    const elProgressBar = document.getElementById('quiz-progress-bar');
+    const elQuestionBox = document.getElementById('quiz-question-box');
+    const elQuizEmoji = document.getElementById('quiz-emoji');
+    const elQuestionText = document.getElementById('quiz-question-text');
+    const elChoicesContainer = document.getElementById('quiz-choices-container');
+    const elBackLabel = document.getElementById('btn-back-label');
+
+    const modalImage = document.getElementById('modal-image');
+    const modalAllTypes = document.getElementById('modal-all-types');
+    const toastEl = document.getElementById('toast');
+
+    let toastTimer = null;
+
+    // トースト通知を表示（alert不使用）
+    function showToast(message) {
+      toastEl.textContent = message;
+      toastEl.classList.remove('hidden');
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add('hidden');
+      }, 3000);
+    }
+
+    // 画面切り替えユーティリティ
+    function switchScreen(target) {
+      [screenStart, screenQuiz, screenLoading, screenResult].forEach((sec) => {
+        sec.classList.add('hidden');
+        sec.classList.remove('animate-pop-in');
+      });
+      target.classList.remove('hidden');
+      void target.offsetWidth;
+      target.classList.add('animate-pop-in');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // 候補リストからランダムに3本を重複なく抽出（Fisher-Yatesシャッフル）
+    function pickRandomGames(games, count = 3) {
+      const pool = games.slice();
+      for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+      }
+      return pool.slice(0, count);
+    }
+
+    // ============================================================
+    // 5. 質問画面の描画
+    // ============================================================
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const total = QUESTIONS.length;
+      const num = state.currentIndex + 1;
+
+      elProgressBadge.textContent = `Q${num} / ${total}`;
+      elSceneBadge.textContent = q.scene;
+      elProgressBar.style.width = `${(num / total) * 100}%`;
+      elQuizEmoji.textContent = q.emoji;
+      elQuestionText.innerHTML = q.html;
+      elBackLabel.textContent = state.currentIndex === 0 ? 'トップに戻る' : '前の質問へ戻る';
+
+      elQuestionBox.classList.remove('animate-pop-in');
+      void elQuestionBox.offsetWidth;
+      elQuestionBox.classList.add('animate-pop-in');
+
+      // 4択ボタンを質問ごとに動的生成（大きな文字＆1〜4の暖色バッジ）
+      elChoicesContainer.innerHTML = q.choices
+        .map((choice, idx) => {
+          const st = CHOICE_STYLES[idx % CHOICE_STYLES.length];
+          return `
+            <button
+              type="button"
+              data-choice-index="${idx}"
+              class="quiz-choice-btn w-full ${st.bg} text-ink font-bold text-lg sm:text-xl py-4 px-5 rounded-2xl pop-btn flex items-center gap-4 text-left cursor-pointer group"
+            >
+              <span class="w-11 h-11 shrink-0 rounded-full ${st.badge} border-2 border-ink flex items-center justify-center text-xl font-black shadow-[2px_2px_0px_#2A1810]">
+                ${st.number}
+              </span>
+              <span class="flex-1 leading-snug">${choice.label}</span>
+            </button>
+          `;
+        })
+        .join('');
+
+      // 選択肢クリックイベントを付与
+      elChoicesContainer.querySelectorAll('.quiz-choice-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const idx = Number(btn.getAttribute('data-choice-index'));
+          handleAnswer(idx);
+        });
+      });
+    }
+
+    // 回答ハンドラ
+    function handleAnswer(choiceIndex) {
+      state.answers[state.currentIndex] = choiceIndex;
+
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex += 1;
+        renderQuestion();
+      } else {
+        runLoadingAndShowResult();
+      }
+    }
+
+    // 戻るハンドラ
+    function handleBack() {
+      if (state.currentIndex === 0) {
+        switchScreen(screenStart);
+      } else {
+        state.currentIndex -= 1;
+        renderQuestion();
+      }
+    }
+
+    // ============================================================
+    // 6. 分析スキャン演出 → 結果算出＆描画
+    // ============================================================
+    function runLoadingAndShowResult() {
+      switchScreen(screenLoading);
+
+      const bar = document.getElementById('loading-bar');
+      const msg = document.getElementById('loading-message');
+      const pill = document.getElementById('loading-step-pill');
+
+      bar.style.width = '15%';
+      pill.textContent = 'STEP 1 / 3';
+      msg.innerHTML = '<span class="chunk">10個の無意識な行動から</span><span class="chunk">クセを抽出中…</span>';
+
+      setTimeout(() => {
+        bar.style.width = '58%';
+        pill.textContent = 'STEP 2 / 3';
+        msg.innerHTML = '<span class="chunk">あなたの隠れた</span><span class="chunk">プレイスタイルを分析中…</span>';
+      }, 420);
+
+      setTimeout(() => {
+        bar.style.width = '95%';
+        pill.textContent = 'STEP 3 / 3';
+        msg.innerHTML = '<span class="chunk">運命の超定番神ゲー3本を</span><span class="chunk">ピックアップ中！</span>';
+      }, 880);
+
+      setTimeout(() => {
+        calculateAndRenderResult();
+        switchScreen(screenResult);
+      }, 1350);
+    }
+
+    // 選ばれたおすすめゲーム3本を描画
+    function renderSelectedGames() {
+      const typeData = GAMER_TYPES[state.resultTypeCode];
+      if (!typeData) return;
+
+      const gamesContainer = document.getElementById('result-games-list');
+      gamesContainer.innerHTML = state.selectedGames
+        .map((game, index) => {
+          const badges = game.platforms
+            .map(
+              (p) =>
+                `<span class="text-sm sm:text-base font-extrabold px-3 py-0.5 rounded-lg border-2 border-[#FB923C] bg-[#FFEDD5] text-[#C2410C]">${p}</span>`
+            )
+            .join('');
+
+          return `
+            <div class="bg-white rounded-2xl pop-card-sm p-5 flex items-start gap-4">
+              <div
+                class="w-11 h-11 shrink-0 rounded-xl border-2 border-ink flex items-center justify-center font-black text-xl text-white shadow-[2px_2px_0px_#2A1810] mt-0.5"
+                style="background-color: ${typeData.color};"
+              >
+                ${index + 1}
+              </div>
+              <div class="flex-1 min-w-0">
+                <h4 class="text-xl sm:text-2xl font-black text-ink leading-snug break-words">
+                  ${game.title}
+                </h4>
+                <div class="flex flex-wrap gap-2 mt-2">
+                  ${badges}
+                </div>
+                <p class="text-lg sm:text-xl font-medium text-ink/85 mt-2.5 leading-relaxed">
+                  ${game.reason}
+                </p>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function calculateAndRenderResult() {
+      let smTotal = 0;
+      let hcTotal = 0;
+      let tpTotal = 0;
+      let smAbsMax = 0;
+      let hcAbsMax = 0;
+      let tpAbsMax = 0;
+
+      // 各軸のスコアを集計
+      QUESTIONS.forEach((q, qIdx) => {
+        const chosenIdx = state.answers[qIdx] ?? 0;
+        const chosen = q.choices[chosenIdx];
+        smTotal += chosen.scores.sm;
+        hcTotal += chosen.scores.hc;
+        tpTotal += chosen.scores.tp;
+
+        const maxSm = Math.max(...q.choices.map((c) => Math.abs(c.scores.sm)));
+        const maxHc = Math.max(...q.choices.map((c) => Math.abs(c.scores.hc)));
+        const maxTp = Math.max(...q.choices.map((c) => Math.abs(c.scores.tp)));
+        smAbsMax += maxSm;
+        hcAbsMax += maxHc;
+        tpAbsMax += maxTp;
+      });
+
+      // 同点時のタイブレーク
+      const lastChoice = QUESTIONS[QUESTIONS.length - 1].choices[state.answers[QUESTIONS.length - 1] ?? 0];
+      const smFinal = smTotal === 0 ? (lastChoice.scores.sm >= 0 ? 0.5 : -0.5) : smTotal;
+      const hcFinal = hcTotal === 0 ? (lastChoice.scores.hc >= 0 ? 0.5 : -0.5) : hcTotal;
+      const tpFinal = tpTotal === 0 ? (lastChoice.scores.tp >= 0 ? 0.5 : -0.5) : tpTotal;
+
+      const sOrM = smFinal >= 0 ? 'S' : 'M';
+      const hOrC = hcFinal >= 0 ? 'H' : 'C';
+      const tOrP = tpFinal >= 0 ? 'T' : 'P';
+
+      const code = `${sOrM}-${hOrC}-${tOrP}`;
+      state.resultTypeCode = code;
+      state.shareImageBlob = null;
+      state.shareImageDataUrl = null;
+
+      // パーセンテージ算出（12%〜88%の見やすいレンジに収める）
+      const toPct = (val, max) => {
+        if (max <= 0) return 50;
+        const raw = Math.round(((val + max) / (2 * max)) * 100);
+        return Math.min(88, Math.max(12, raw));
+      };
+
+      state.axisPercentages = {
+        sm: toPct(smTotal, smAbsMax),
+        hc: toPct(hcTotal, hcAbsMax),
+        tp: toPct(tpTotal, tpAbsMax),
+      };
+
+      // 「あなたを見抜いた決め手」2件を抽出
+      const smDir = sOrM === 'S' ? 1 : -1;
+      const hcDir = hOrC === 'H' ? 1 : -1;
+      const tpDir = tOrP === 'T' ? 1 : -1;
+
+      const scoredAnswers = QUESTIONS.map((q, idx) => {
+        const c = q.choices[state.answers[idx] ?? 0];
+        const matchScore =
+          c.scores.sm * smDir +
+          c.scores.hc * hcDir +
+          c.scores.tp * tpDir;
+        return {
+          qNum: idx + 1,
+          short: c.short,
+          insight: c.insight,
+          matchScore,
+        };
+      });
+
+      scoredAnswers.sort((a, b) => b.matchScore - a.matchScore);
+      state.pickedInsights = scoredAnswers.slice(0, 2).sort((a, b) => a.qNum - b.qNum);
+
+      // 結果画面へ反映
+      const typeData = GAMER_TYPES[code];
+      state.selectedGames = pickRandomGames(typeData.games, 3);
+
+      document.getElementById('result-top-bar').style.backgroundColor = typeData.color;
+      const iconBadge = document.getElementById('result-icon-badge');
+      iconBadge.textContent = typeData.emoji;
+      iconBadge.style.backgroundColor = typeData.lightBg;
+
+      document.getElementById('result-code-pill').textContent = `TYPE: ${typeData.code}`;
+      document.getElementById('result-type-name').textContent = `『${typeData.name}』`;
+      document.getElementById('result-catchphrase').textContent = typeData.catchphrase;
+      document.getElementById('result-description').textContent = typeData.description;
+
+      // 「あなたを見抜いた決め手」2件を描画
+      const insightsContainer = document.getElementById('result-insights-list');
+      insightsContainer.innerHTML = state.pickedInsights
+        .map(
+          (item) => `
+            <div class="bg-white rounded-xl border-2 border-ink/80 p-4 text-lg sm:text-xl leading-relaxed">
+              <div class="font-extrabold text-ink mb-2 flex items-center gap-2 flex-wrap">
+                <span class="inline-block bg-sunny px-3 py-0.5 rounded-lg border-2 border-ink text-base font-black">Q${item.qNum}</span>
+                <span>で「${item.short}」を選んだあたり…</span>
+              </div>
+              <p class="font-medium text-ink/85">${item.insight}</p>
+            </div>
+          `
+        )
+        .join('');
+
+      // 「あなたのゲーマーあるある3選」を描画
+      const aruaruContainer = document.getElementById('result-aruaru-list');
+      aruaruContainer.innerHTML = typeData.aruaru
+        .map(
+          (text) => `
+            <li class="flex items-start gap-3 bg-cream rounded-xl border-2 border-[#FED7AA] px-4 py-3.5 text-lg sm:text-xl font-bold text-ink leading-relaxed">
+              <span class="text-coral font-black shrink-0 mt-0.5">✔</span>
+              <span>${text}</span>
+            </li>
+          `
+        )
+        .join('');
+
+      // 3軸バランスメーター描画
+      const metersConfig = [
+        {
+          leftLabel: '🎧 ソロ没入',
+          rightLabel: 'マルチ共鳴 🗣️',
+          leftPct: state.axisPercentages.sm,
+          barColor: '#FF5A5F',
+        },
+        {
+          leftLabel: '🔥 ヒリつき挑戦',
+          rightLabel: 'マイペース自由 ☕',
+          leftPct: state.axisPercentages.hc,
+          barColor: '#F97316',
+        },
+        {
+          leftLabel: '📖 物語・世界観',
+          rightLabel: '育成・システム ⚒️',
+          leftPct: state.axisPercentages.tp,
+          barColor: '#F59E0B',
+        },
+      ];
+
+      const metersContainer = document.getElementById('result-meters');
+      metersContainer.innerHTML = metersConfig
+        .map((m) => {
+          const rightPct = 100 - m.leftPct;
+          const markerPos = Math.min(94, Math.max(6, 100 - m.leftPct));
+          return `
+            <div>
+              <div class="flex justify-between gap-2 text-base sm:text-lg font-extrabold text-ink mb-2 flex-wrap">
+                <span>${m.leftLabel} <span class="text-[#C2410C] font-bold">(${m.leftPct}%)</span></span>
+                <span><span class="text-[#C2410C] font-bold">(${rightPct}%)</span> ${m.rightLabel}</span>
+              </div>
+              <div class="relative w-full h-5 bg-white rounded-full border-2 border-ink overflow-hidden">
+                <div class="absolute inset-y-0 left-0 opacity-25" style="width: 50%; background-color: ${m.barColor};"></div>
+                <div class="absolute inset-y-0 left-1/2 w-0.5 bg-[#FDBA74]"></div>
+                <div
+                  class="absolute top-1/2 -translate-y-1/2 -translate-x-1/2 w-5 h-5 rounded-full border-2 border-ink shadow-xs"
+                  style="left: ${markerPos}%; background-color: ${m.barColor};"
+                ></div>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+
+      // ランダム選出されたおすすめゲーム3本を描画
+      renderSelectedGames();
+    }
+
+    // ============================================================
+    // 7. シェア用結果カード画像（1200x630px）の生成（Blob対応）
+    // ============================================================
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function fillPopBox(ctx, x, y, w, h, r, fillColor, shadowOffset = 6, lineWidth = 4) {
+      ctx.fillStyle = '#2A1810';
+      drawRoundRect(ctx, x + shadowOffset, y + shadowOffset, w, h, r);
+      ctx.fill();
+
+      ctx.fillStyle = fillColor;
+      drawRoundRect(ctx, x, y, w, h, r);
+      ctx.fill();
+
+      ctx.lineWidth = lineWidth;
+      ctx.strokeStyle = '#2A1810';
+      ctx.stroke();
+    }
+
+    function drawWrappedText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2) {
+      const chars = Array.from(text);
+      let line = '';
+      let currentY = y;
+      let linesDrawn = 0;
+
+      for (let i = 0; i < chars.length; i++) {
+        const testLine = line + chars[i];
+        if (ctx.measureText(testLine).width > maxWidth && line !== '') {
+          linesDrawn += 1;
+          if (linesDrawn >= maxLines) {
+            ctx.fillText(line.slice(0, -1) + '…', x, currentY);
+            return;
+          }
+          ctx.fillText(line, x, currentY);
+          line = chars[i];
+          currentY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, currentY);
+      }
+    }
+
+    function drawResultCanvas() {
+      const t = GAMER_TYPES[state.resultTypeCode];
+      if (!t) return null;
+
+      const canvas = document.getElementById('share-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1200;
+      const H = 630;
+      const fontBody = '"Hiragino Maru Gothic ProN", "Hiragino Maru Gothic Pro", "Zen Maru Gothic", Meiryo, sans-serif';
+      const fontHeading = '"Mochiy Pop One", "Hiragino Maru Gothic ProN", "Zen Maru Gothic", sans-serif';
+
+      // 1. 背景（明るい暖色グラデーション＋ドット柄）
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#FFFDF5');
+      bgGrad.addColorStop(0.55, '#FFEDD5');
+      bgGrad.addColorStop(1, '#FFE4E6');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.fillStyle = 'rgba(249, 115, 22, 0.22)';
+      for (let gx = 20; gx < W; gx += 28) {
+        for (let gy = 20; gy < H; gy += 28) {
+          ctx.beginPath();
+          ctx.arc(gx, gy, 2.2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+
+      // 2. 外枠フレーム
+      ctx.fillStyle = t.color;
+      ctx.fillRect(0, 0, W, 16);
+      ctx.fillRect(0, H - 16, W, 16);
+      ctx.strokeStyle = '#2A1810';
+      ctx.lineWidth = 6;
+      ctx.strokeRect(3, 3, W - 6, H - 6);
+
+      // 3. ヘッダー帯
+      fillPopBox(ctx, 44, 34, 360, 48, 24, '#FFD166', 4, 3.5);
+      ctx.fillStyle = '#2A1810';
+      ctx.font = `20px ${fontHeading}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText('🎮 あなたがハマるゲーム診断', 44 + 180, 58);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#9A3412';
+      ctx.font = `700 20px ${fontBody}`;
+      ctx.fillText('#あなたがハマるゲーム診断', W - 46, 58);
+
+      // 4. 左パネル：タイプ詳細＆3軸メーター
+      fillPopBox(ctx, 44, 104, 590, 486, 26, '#FFFFFF', 7, 4);
+
+      fillPopBox(ctx, 72, 130, 96, 96, 22, t.lightBg, 4, 3.5);
+      ctx.font = `54px ${fontBody}`;
+      ctx.textAlign = 'center';
+      ctx.textBaseline = 'middle';
+      ctx.fillText(t.emoji, 72 + 48, 130 + 50);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#9A3412';
+      ctx.font = `700 18px ${fontBody}`;
+      ctx.fillText(`TYPE: ${t.code}`, 186, 146);
+
+      ctx.fillStyle = '#2A1810';
+      ctx.font = `28px ${fontHeading}`;
+      drawWrappedText(ctx, `『${t.name}』`, 184, 190, 430, 38, 2);
+
+      fillPopBox(ctx, 72, 246, 534, 58, 16, '#FFF9F0', 3, 3);
+      ctx.fillStyle = '#2A1810';
+      ctx.font = `700 20px ${fontBody}`;
+      ctx.textAlign = 'center';
+      ctx.fillText(t.catchphrase, 72 + 267, 275);
+
+      fillPopBox(ctx, 72, 322, 534, 82, 16, '#FEF3C7', 3, 3);
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#C2410C';
+      ctx.font = `700 16px ${fontBody}`;
+      ctx.fillText('🎯 あなたのゲーマーあるある', 92, 344);
+      ctx.fillStyle = '#2A1810';
+      ctx.font = `700 18px ${fontBody}`;
+      drawWrappedText(ctx, `「${t.aruaru[0]}」`, 92, 376, 496, 24, 2);
+
+      const canvasMeters = [
+        { left: 'ソロ没入', right: 'マルチ共鳴', pct: state.axisPercentages.sm, color: '#FF5A5F' },
+        { left: 'ヒリつき挑戦', right: 'マイペース自由', pct: state.axisPercentages.hc, color: '#F97316' },
+        { left: '物語・世界観', right: '育成・システム', pct: state.axisPercentages.tp, color: '#F59E0B' },
+      ];
+
+      canvasMeters.forEach((m, i) => {
+        const my = 426 + i * 52;
+        ctx.font = `700 16px ${fontBody}`;
+        ctx.fillStyle = '#2A1810';
+        ctx.textAlign = 'left';
+        ctx.fillText(`${m.left} ${m.pct}%`, 76, my);
+        ctx.textAlign = 'right';
+        ctx.fillText(`${100 - m.pct}% ${m.right}`, 602, my);
+
+        ctx.fillStyle = '#FFF7ED';
+        drawRoundRect(ctx, 76, my + 12, 526, 16, 8);
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = '#2A1810';
+        ctx.stroke();
+
+        const markerX = 76 + 526 * ((100 - m.pct) / 100);
+        ctx.fillStyle = m.color;
+        ctx.beginPath();
+        ctx.arc(markerX, my + 20, 10, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+
+      // 5. 右パネル：おすすめ神ゲー3選
+      fillPopBox(ctx, 660, 104, 496, 486, 26, '#FFFFFF', 7, 4);
+
+      ctx.textAlign = 'left';
+      ctx.fillStyle = '#2A1810';
+      ctx.font = `22px ${fontHeading}`;
+      ctx.fillText('✨ あなたにおすすめの神ゲー3選', 686, 144);
+
+      const gamesToDraw = state.selectedGames.length ? state.selectedGames : t.games.slice(0, 3);
+      gamesToDraw.forEach((game, idx) => {
+        const cardY = 176 + idx * 130;
+        fillPopBox(ctx, 684, cardY, 448, 112, 18, '#FFF9F0', 4, 3);
+
+        fillPopBox(ctx, 700, cardY + 18, 40, 40, 12, t.color, 2, 2.5);
+        ctx.fillStyle = '#FFFFFF';
+        ctx.font = `20px ${fontHeading}`;
+        ctx.textAlign = 'center';
+        ctx.fillText(String(idx + 1), 720, cardY + 39);
+
+        ctx.textAlign = 'left';
+        ctx.fillStyle = '#2A1810';
+        ctx.font = `700 21px ${fontBody}`;
+        drawWrappedText(ctx, game.title, 754, cardY + 34, 366, 26, 1);
+
+        let tagX = 754;
+        const tagY = cardY + 64;
+        game.platforms.forEach((pf) => {
+          ctx.font = `700 14px ${fontBody}`;
+          const tw = ctx.measureText(pf).width + 18;
+
+          ctx.fillStyle = '#FFEDD5';
+          drawRoundRect(ctx, tagX, tagY, tw, 26, 8);
+          ctx.fill();
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = '#FB923C';
+          ctx.stroke();
+
+          ctx.fillStyle = '#C2410C';
+          ctx.textAlign = 'center';
+          ctx.fillText(pf, tagX + tw / 2, tagY + 14);
+          tagX += tw + 8;
+        });
+      });
+
+      return canvas;
+    }
+
+    // Canvasから DataURL と PNG Blob を生成して保持する
+    function generateResultCardAssets() {
+      return new Promise((resolve) => {
+        const canvas = drawResultCanvas();
+        if (!canvas) {
+          resolve({ dataUrl: null, blob: null });
+          return;
+        }
+        const dataUrl = canvas.toDataURL('image/png');
+        canvas.toBlob((blob) => {
+          state.shareImageDataUrl = dataUrl;
+          state.shareImageBlob = blob;
+          resolve({ dataUrl, blob });
+        }, 'image/png');
+      });
+    }
+
+    // ============================================================
+    // 8. シェア機能（Web Share API画像付き・画像コピー・Xポスト・文章コピー）
+    // ============================================================
+    function buildShareText(includeUrl = false) {
+      const t = GAMER_TYPES[state.resultTypeCode];
+      const gamesToShare = state.selectedGames.length ? state.selectedGames : t.games.slice(0, 3);
+      const titles = gamesToShare.map((g) => `・${g.title}`).join('\n');
+      const lines = [
+        `🎮 あなたがハマるゲーム診断の結果は…`,
+        `${t.emoji}『${t.name}』でした！`,
+        `「${t.aruaru[0]}」`,
+        ``,
+        `✨おすすめ神ゲー3選`,
+        titles,
+        ``,
+        `#あなたがハマるゲーム診断`,
+      ];
+      if (includeUrl && window.location.href.startsWith('http')) {
+        lines.push(window.location.href);
+      }
+      return lines.join('\n');
+    }
+
+    function openXShare() {
+      try {
+        const text = buildShareText(false);
+        const url = window.location.href.startsWith('http') ? window.location.href : '';
+        const intentUrl =
+          `https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}` +
+          (url ? `&url=${encodeURIComponent(url)}` : '');
+        window.open(intentUrl, '_blank', 'noopener,noreferrer');
+      } catch (err) {
+        showToast('Xの投稿画面を開けませんでした');
+      }
+    }
+
+    // 画像そのものをクリップボードへコピー（PCブラウザ向け）
+    async function copyImageToClipboard(silent = false) {
+      if (!state.shareImageBlob) {
+        if (!silent) showToast('画像を準備中です。もう一度お試しください');
+        return false;
+      }
+      if (!navigator.clipboard || typeof ClipboardItem === 'undefined') {
+        if (!silent) showToast('このブラウザは画像コピー非対応です。「画像を保存」を使ってね！');
+        return false;
+      }
+      try {
+        await navigator.clipboard.write([
+          new ClipboardItem({ 'image/png': state.shareImageBlob }),
+        ]);
+        if (!silent) showToast('📋 画像をコピーしました！Xの投稿欄で貼り付けできます');
+        return true;
+      } catch (err) {
+        if (!silent) showToast('画像をコピーできませんでした。「画像を保存」を使ってね！');
+        return false;
+      }
+    }
+
+    // スマホ標準の共有シートで画像＋テキストをダイレクト共有（Web Share API）
+    async function handleNativeImageShare() {
+      if (!state.shareImageBlob) {
+        showToast('画像を準備中です。少し待ってからお試しください');
+        return;
+      }
+
+      const file = new File([state.shareImageBlob], 'gamer-type-result.png', { type: 'image/png' });
+      const textWithUrl = buildShareText(true);
+
+      // 1. Web Share API（ファイル添付対応：主にスマホのSafari / Chrome）
+      if (navigator.share && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            files: [file],
+            title: 'あなたがハマるゲーム診断',
+            text: textWithUrl,
+          });
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') {
+            return; // ユーザーが共有画面を閉じただけなので何もしない
+          }
+        }
+      }
+
+      // 2. ファイル共有非対応の環境（PCブラウザなど）：画像をコピーしてからX投稿画面を開く
+      const copied = await copyImageToClipboard(true);
+      if (copied) {
+        showToast('📋 画像をコピーしました！開いたX画面で貼り付け（Ctrl+V）してね');
+      } else {
+        showToast('X投稿画面を開きます！保存した画像を添付してポストしてね');
+      }
+      setTimeout(() => {
+        openXShare();
+      }, 450);
+    }
+
+    function copyResultText() {
+      try {
+        const text = buildShareText(true);
+        const textarea = document.createElement('textarea');
+        textarea.value = text;
+        textarea.style.position = 'fixed';
+        textarea.style.opacity = '0';
+        document.body.appendChild(textarea);
+        textarea.select();
+        document.execCommand('copy');
+        document.body.removeChild(textarea);
+        showToast('📋 診断結果の文章をコピーしました！');
+      } catch (err) {
+        showToast('コピーに失敗しました');
+      }
+    }
+
+    // 「画像でシェア」モーダルを開く（KEPIGAME風の生成→プレビュー表示）
+    async function openImageShareModal() {
+      const indicator = document.getElementById('image-generating-indicator');
+      const imgEl = document.getElementById('preview-card-img');
+      const downloadLink = document.getElementById('btn-download-png');
+      const nativeBtnLabel = document.getElementById('btn-native-share-label');
+
+      indicator.classList.remove('hidden');
+      imgEl.classList.add('hidden');
+      modalImage.classList.remove('hidden');
+      modalImage.classList.add('flex');
+
+      const { dataUrl, blob } = await generateResultCardAssets();
+      if (!dataUrl) {
+        showToast('画像の生成に失敗しました');
+        modalImage.classList.add('hidden');
+        modalImage.classList.remove('flex');
+        return;
+      }
+
+      imgEl.src = dataUrl;
+      downloadLink.href = dataUrl;
+      indicator.classList.add('hidden');
+      imgEl.classList.remove('hidden');
+
+      // 端末がファイル付きWeb Share APIに対応しているかでボタン文言を最適化
+      let canNativeFileShare = false;
+      if (blob && navigator.share && navigator.canShare) {
+        try {
+          const testFile = new File([blob], 'gamer-type-result.png', { type: 'image/png' });
+          canNativeFileShare = navigator.canShare({ files: [testFile] });
+        } catch (_) {
+          canNativeFileShare = false;
+        }
+      }
+      nativeBtnLabel.textContent = canNativeFileShare
+        ? '画像付きでシェアする'
+        : '画像をコピーしてXでポスト';
+    }
+
+    // ============================================================
+    // 9. 全8タイプ図鑑モーダルの描画（各タイプ6本すべて表示）
+    // ============================================================
+    function renderAllTypesModal() {
+      const container = document.getElementById('all-types-list');
+      container.innerHTML = Object.values(GAMER_TYPES)
+        .map((t) => {
+          const titles = t.games.map((g) => `🎮${g.title}`).join(' / ');
+          return `
+            <div class="rounded-2xl border-2 border-ink p-4 flex items-start gap-3.5" style="background-color: ${t.lightBg};">
+              <div class="w-14 h-14 rounded-xl bg-white border-2 border-ink flex items-center justify-center text-3xl shrink-0">
+                ${t.emoji}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-2 flex-wrap">
+                  <span class="text-sm font-black px-2.5 py-0.5 rounded-full bg-white border-2 border-ink">${t.code}</span>
+                  <h4 class="font-black text-lg sm:text-xl text-ink">『${t.name}』</h4>
+                </div>
+                <p class="text-base sm:text-lg font-bold text-ink/85 mt-1.5 leading-snug">${t.catchphrase}</p>
+                <p class="text-sm sm:text-base font-medium text-[#9A3412] mt-2 leading-relaxed">${titles}</p>
+              </div>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    // ============================================================
+    // 10. イベントリスナーの初期化
+    // ============================================================
+    function initApp() {
+      try {
+        renderAllTypesModal();
+
+        document.getElementById('btn-start').addEventListener('click', () => {
+          state.currentIndex = 0;
+          state.answers = [];
+          renderQuestion();
+          switchScreen(screenQuiz);
+        });
+
+        document.getElementById('btn-back').addEventListener('click', handleBack);
+
+        document.getElementById('btn-restart').addEventListener('click', () => {
+          state.currentIndex = 0;
+          state.answers = [];
+          renderQuestion();
+          switchScreen(screenQuiz);
+        });
+
+        document.getElementById('btn-open-image-share').addEventListener('click', openImageShareModal);
+        document.getElementById('btn-native-share').addEventListener('click', handleNativeImageShare);
+        document.getElementById('btn-copy-image').addEventListener('click', () => copyImageToClipboard(false));
+
+        document.getElementById('btn-share-x').addEventListener('click', openXShare);
+        document.getElementById('btn-copy-text').addEventListener('click', copyResultText);
+
+        const closeImageModal = () => {
+          modalImage.classList.add('hidden');
+          modalImage.classList.remove('flex');
+        };
+        document.getElementById('btn-close-image-modal').addEventListener('click', closeImageModal);
+        document.getElementById('btn-close-image-modal-bottom').addEventListener('click', closeImageModal);
+        modalImage.addEventListener('click', (e) => {
+          if (e.target === modalImage) closeImageModal();
+        });
+
+        const openAllTypesModal = () => {
+          modalAllTypes.classList.remove('hidden');
+          modalAllTypes.classList.add('flex');
+        };
+        const closeAllTypesModal = () => {
+          modalAllTypes.classList.add('hidden');
+          modalAllTypes.classList.remove('flex');
+        };
+        document.getElementById('btn-open-all-types-start').addEventListener('click', openAllTypesModal);
+        document.getElementById('btn-open-all-types-result').addEventListener('click', openAllTypesModal);
+        document.getElementById('btn-close-all-types').addEventListener('click', closeAllTypesModal);
+        modalAllTypes.addEventListener('click', (e) => {
+          if (e.target === modalAllTypes) closeAllTypesModal();
+        });
+      } catch (error) {
+        console.error('Initialization error:', error);
+        showToast('アプリの初期化中にエラーが発生しました');
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
