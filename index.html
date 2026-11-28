@@ -88,10 +88,23 @@
       transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease, background-color 0.15s ease;
     }
 
-    .pop-btn:hover {
-      transform: translate(-1.5px, -1.5px);
-      box-shadow: 5.5px 5.5px 0px #2A1810;
+    /* PCなどマウス環境でのみホバーを適用（スマホの色残りバグ防止） */
+    @media (hover: hover) and (pointer: fine) {
+      .pop-btn:hover {
+        transform: translate(-1.5px, -1.5px);
+        box-shadow: 5.5px 5.5px 0px #2A1810;
+      }
+      .choice-btn-0:hover { background-color: #FEF2F2; }
+      .choice-btn-1:hover { background-color: #FFF7ED; }
+      .choice-btn-2:hover { background-color: #FFFBEB; }
+      .choice-btn-3:hover { background-color: #FDF2F8; }
     }
+
+    /* スマホ・PC共通：押した瞬間だけ色が変わって指を離すと戻る */
+    .choice-btn-0:active { background-color: #FEF2F2; }
+    .choice-btn-1:active { background-color: #FFF7ED; }
+    .choice-btn-2:active { background-color: #FFFBEB; }
+    .choice-btn-3:active { background-color: #FDF2F8; }
 
     .pop-btn:active {
       transform: translate(3px, 3px);
@@ -1249,10 +1262,10 @@
 
     // 選択肢の1〜4バッジカラー設定（明るく元気な暖色4色に色分け）
     const CHOICE_STYLES = [
-      { number: '1', bg: 'bg-white hover:bg-[#FEF2F2]', badge: 'bg-[#EF4444] text-white' },
-      { number: '2', bg: 'bg-white hover:bg-[#FFF7ED]', badge: 'bg-[#F97316] text-white' },
-      { number: '3', bg: 'bg-white hover:bg-[#FFFBEB]', badge: 'bg-[#F59E0B] text-white' },
-      { number: '4', bg: 'bg-white hover:bg-[#FDF2F8]', badge: 'bg-[#EC4899] text-white' },
+      { number: '1', bg: 'bg-white choice-btn-0', badge: 'bg-[#EF4444] text-white' },
+      { number: '2', bg: 'bg-white choice-btn-1', badge: 'bg-[#F97316] text-white' },
+      { number: '3', bg: 'bg-white choice-btn-2', badge: 'bg-[#F59E0B] text-white' },
+      { number: '4', bg: 'bg-white choice-btn-3', badge: 'bg-[#EC4899] text-white' },
     ];
 
     // ============================================================
@@ -1328,6 +1341,11 @@
     // 5. 質問画面の描画
     // ============================================================
     function renderQuestion() {
+      // 前の問題のタップによるフォーカス残留を毎回リセット
+      if (document.activeElement instanceof HTMLElement) {
+        document.activeElement.blur();
+      }
+
       const q = QUESTIONS[state.currentIndex];
       const total = QUESTIONS.length;
       const num = state.currentIndex + 1;
@@ -1351,7 +1369,7 @@
             <button
               type="button"
               data-choice-index="${idx}"
-              class="quiz-choice-btn w-full ${st.bg} text-ink font-bold text-lg sm:text-xl py-4 px-5 rounded-2xl pop-btn flex items-center gap-4 text-left cursor-pointer group"
+              class="quiz-choice-btn w-full ${st.bg} text-ink font-bold text-lg sm:text-xl py-4 px-5 rounded-2xl pop-btn flex items-center gap-4 text-left cursor-pointer group focus:outline-none"
             >
               <span class="w-11 h-11 shrink-0 rounded-full ${st.badge} border-2 border-ink flex items-center justify-center text-xl font-black shadow-[2px_2px_0px_#2A1810]">
                 ${st.number}
